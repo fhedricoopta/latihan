@@ -1,0 +1,43 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 40px;
+}
+
+.form-container {
+    width: 450px;
+    border: 1px solid #555;
+    padding: 20px;
+    background-color: #fdfdfd;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+}
+
+/* --- Layout 2 kolom: kiri label, kanan input --- */
+form {
+    display: grid;
+    grid-template-columns: 120px 1fr; /* kiri label, kanan input */
+    align-items: start;
+    gap: 10px 15px; /* jarak antar baris dan antar kolom */
+}
+
+label {
+    font-weight: bold;
+    text-align: right; /* teks label rata kanan */
+    padding-top: 5px;
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+    width: 95%;
+    padding: 5px;
+    border: 1px solid #aaa;
+    border-radius: 3px;
+    font-size: 14px;
+}
+
+/* Address bisa discroll */
+textarea {
+    height: 80px;
+    resize: none;
+    overflow-y: scroll;
+}
