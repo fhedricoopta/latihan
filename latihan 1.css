@@ -1,0 +1,86 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fff;
+    margin: 40px;
+  }
+  
+  h1, h2, h3, p {
+    margin: 0;
+  }
+  
+  table.layout {
+    width: 70%;
+    margin: 0 auto;
+    border-collapse: collapse;
+    border: 1px solid #d1a45a;
+  }
+  
+  /* Semua sel tanpa padding */
+  td {
+    padding: 0;
+    margin: 0;
+    vertical-align: top;
+  }
+  
+  /* Setiap bagian menempel sempurna tanpa ruang putih */
+  header, nav, main, aside, footer {
+    margin: 0;
+    padding: 0;
+    text-align: center;
+  }
+  
+  /* HEADER */
+  header {
+    background-color: #ffe6c9;
+    line-height: 50px;
+    font-weight: bold;
+  }
+  
+  /* NAVIGASI */
+  nav {
+    background-color: #d9e6ff;
+    line-height: 40px;
+    font-weight: bold;
+  }
+  
+  /* KONTEN DAN SIDEBAR */
+  main {
+    background-color: #f8d6d6;
+    text-align: left;
+    padding: 30px;
+  }
+  
+  aside {
+    background-color: #d8eed8;
+    text-align: left;
+    padding: 20px;
+  }
+  
+  footer {
+    background-color: #ffe6c9;
+    line-height: 40px;
+    font-weight: bold;
+  }
+  
+  /* Ukuran kolom */
+  .konten {
+    width: 70%;
+  }
+  
+  .sidebar {
+    width: 30%;
+  }
+  
+  /* List */
+  ul {
+    list-style-type: disc;
+    margin: 5px 0 0 20px;
+    padding: 0;
+  }
+  
+  .menu-title {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+  }
+  
