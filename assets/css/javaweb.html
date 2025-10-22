@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eko Teknik - Solusi Profesional</title>
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    /* ===== VARIABLES & GENERAL STYLING ===== */
+    :root {
+      --primary: #FFC107;
+      --secondary: #000000;
+      --light: #FFFFFF;
+      --dark: #212529;
+      --gray: #6c757d;
+      --light-gray: #f8f9fa;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* ===== NAVBAR STYLING ===== */
+    .navbar {
+      background-color: rgba(0, 0, 0, 0.95) !important;
+      border-bottom: 3px solid var(--primary);
+      transition: all 0.4s ease;
+      padding: 0.8rem 0;
+      backdrop-filter: blur(10px);
+    }
+
+    .navbar.scrolled {
+      background-color: rgba(0, 0, 0, 0.98) !important;
+      padding: 0.5rem 0;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    .navbar-brand {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--primary) !important;
+      display: flex;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+
+    .navbar-brand img {
+      height: 45px;
+      margin-right: 12px;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+    }
+
+    .navbar-brand:hover img {
+      transform: rotate(5deg);
+    }
+
+    .nav-link {
+      font-weight: 500;
+      margin: 0 8px;
+      color: var(--light) !important;
+      transition: all 0.3s ease;
+      position: relative;
+      padding: 0.5rem 1rem !important;
+    }
+
+    .nav-link:hover {
+      color: var(--primary) !important;
+      transform: translateY(-2px);
+    }
+
+    .nav-link.active {
+      color: var(--primary) !important;
+      font-weight: 600;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 50%;
+      background: var(--primary);
+      transition: all 0.3s ease;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 80%;
+      left: 10%;
+    }
+
+    /* ===== HERO SECTION WITH VIDEO BACKGROUND ===== */
+    .hero-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #heroVideo {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .video-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.7) 100%);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 2rem 0;
+    }
+
+    .hero-title {
+      font-size: clamp(3rem, 6vw, 5rem);
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.8);
+      letter-spacing: 3px;
+      line-height: 1.1;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.3rem, 3vw, 2rem);
+      font-weight: 300;
+      margin-bottom: 2rem;
+      color: var(--light);
+      text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+      animation: fadeInUp 1s ease-out 0.3s both;
+    }
+
+    .hero-description {
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      color: var(--light);
+      max-width: 700px;
+      margin: 0 auto 3rem;
+      line-height: 1.7;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+      animation: fadeInUp 1s ease-out 0.6s both;
+    }
+
+    .hero-buttons {
+      animation: fadeInUp 1s ease-out 0.9s both;
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes fadeInRight {
+      from {
+        opacity: 0;
+        transform: translateX(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% { 
+        transform: translateY(0px) rotate(0deg); 
+      }
+      50% { 
+        transform: translateY(-15px) rotate(1deg); 
+      }
+    }
+
+    .fade-in-up {
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .fade-in-left {
+      animation: fadeInLeft 0.8s ease-out;
+    }
+
+    .fade-in-right {
+      animation: fadeInRight 0.8s ease-out;
+    }
+
+    /* ===== SMOOTH SCROLL EFFECTS ===== */
+    .section-hidden {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.8s ease;
+    }
+
+    .section-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== SECTIONS STYLING ===== */
+    section {
+      padding: 5rem 0;
+      position: relative;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: 3rem;
+      position: relative;
+      text-align: center;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      width: 80px;
+      height: 4px;
+      background: var(--primary);
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+
+    .section-dark {
+      background: linear-gradient(135deg, var(--secondary) 0%, #1a1a1a 100%);
+      color: var(--light);
+    }
+
+    .section-dark .section-title {
+      color: var(--primary);
+    }
+
+    /* ===== ABOUT SECTION ===== */
+    .about-section {
+      background: linear-gradient(135deg, var(--light-gray) 0%, var(--light) 100%);
+    }
+
+    .about-img {
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      transition: all 0.4s ease;
+      border: none;
+    }
+
+    .about-img:hover {
+      transform: scale(1.02);
+      box-shadow: 0 25px 60px rgba(255, 193, 7, 0.2);
+    }
+
+    .about-content .lead {
+      font-size: 1.2rem;
+      color: var(--dark);
+      margin-bottom: 2rem;
+      line-height: 1.8;
+    }
+
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 2rem 0;
+    }
+
+    .feature-list li {
+      padding: 15px 20px;
+      margin: 12px 0;
+      background: var(--light);
+      border-radius: 12px;
+      border-left: 5px solid var(--primary);
+      transition: all 0.3s ease;
+      font-weight: 500;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      display: flex;
+      align-items: center;
+    }
+
+    .feature-list li:hover {
+      transform: translateX(10px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .feature-list li i {
+      font-size: 1.2rem;
+      margin-right: 15px;
+      color: var(--primary);
+      width: 25px;
+      text-align: center;
+    }
+
+    /* ===== ENHANCED SERVICES SECTION ===== */
+    .service-card {
+      background: var(--light);
+      border-radius: 15px;
+      padding: 2.5rem 1.5rem;
+      margin: 1rem 0;
+      transition: all 0.4s ease;
+      height: 100%;
+      border: 2px solid transparent;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 193, 7, 0.1), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .service-card:hover::before {
+      left: 100%;
+    }
+
+    .service-card:hover {
+      transform: translateY(-15px) scale(1.02);
+      border-color: var(--primary);
+      box-shadow: 0 20px 40px rgba(255, 193, 7, 0.3);
+    }
+
+    .service-card.active {
+      transform: translateY(-10px);
+      border-color: var(--primary);
+      box-shadow: 0 15px 35px rgba(255, 193, 7, 0.4);
+      background: linear-gradient(135deg, var(--light) 0%, #fff9e6 100%);
+    }
+
+    .service-icon {
+      font-size: 3.5rem;
+      margin-bottom: 1.5rem;
+      color: var(--primary);
+      transition: all 0.3s ease;
+    }
+
+    .service-card:hover .service-icon,
+    .service-card.active .service-icon {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .service-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+
+    .service-description {
+      color: var(--gray);
+      line-height: 1.7;
+      font-size: 1rem;
+    }
+
+    /* ===== SERVICE GALLERY MODAL ===== */
+    .service-gallery {
+      display: none;
+      margin-top: 2rem;
+      padding: 2rem;
+      background: var(--light-gray);
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .service-gallery.active {
+      display: block;
+      animation: fadeInUp 0.5s ease-out;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .gallery-item {
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      transition: all 0.4s ease;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .gallery-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, rgba(255,193,7,0.1), transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 1;
+    }
+
+    .gallery-item:hover::before {
+      opacity: 1;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: all 0.4s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.9));
+      color: white;
+      padding: 1.5rem;
+      transform: translateY(100%);
+      transition: all 0.4s ease;
+      z-index: 2;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      transform: translateY(0);
+    }
+
+    .gallery-overlay h5 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .gallery-overlay p {
+      font-size: 0.8rem;
+      opacity: 0.9;
+      margin: 0;
+    }
+
+    /* ===== VIDEO SECTION ===== */
+    .video-section {
+      background: linear-gradient(135deg, var(--secondary) 0%, #1a1a1a 100%);
+    }
+
+    .video-container {
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+      margin-bottom: 2rem;
+      transition: all 0.3s ease;
+      background: var(--secondary);
+    }
+
+    .video-container:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 50px rgba(255, 193, 7, 0.3);
+    }
+
+    .video-item video {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-title {
+      color: var(--primary);
+      font-weight: 600;
+      margin-top: 1rem;
+      text-align: center;
+      font-size: 1.1rem;
+      padding: 0 1rem;
+    }
+
+    /* ===== LOCATION SECTION ===== */
+    .location-section {
+      background: linear-gradient(135deg, var(--light-gray) 0%, var(--light) 100%);
+    }
+
+    .map-container {
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+      border: 3px solid var(--primary);
+      transition: all 0.3s ease;
+      height: 450px;
+    }
+
+    .map-container:hover {
+      box-shadow: 0 20px 50px rgba(255, 193, 7, 0.2);
+      transform: translateY(-5px);
+    }
+
+    .map-container iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .location-info {
+      background: var(--light);
+      border-radius: 15px;
+      padding: 2.5rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      border: 2px solid var(--light-gray);
+      height: 100%;
+    }
+
+    .location-info h4 {
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 2rem;
+      text-align: center;
+      font-size: 1.5rem;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 1rem;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 1.5rem;
+      padding: 1rem;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      border-left: 4px solid transparent;
+    }
+
+    .info-item:hover {
+      background: var(--light-gray);
+      transform: translateX(5px);
+      border-left-color: var(--primary);
+    }
+
+    .info-icon {
+      font-size: 1.4rem;
+      color: var(--primary);
+      margin-right: 1rem;
+      width: 30px;
+      text-align: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .info-content {
+      flex: 1;
+    }
+
+    .info-content h6 {
+      font-weight: 600;
+      color: var(--secondary);
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .info-content h6 .badge {
+      background: var(--primary);
+      color: var(--secondary);
+      font-size: 0.7rem;
+      margin-left: 0.5rem;
+      padding: 0.2rem 0.5rem;
+    }
+
+    .info-content p {
+      color: var(--gray);
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .address-line {
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .whatsapp-btn {
+      background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+      border: none;
+      border-radius: 50px;
+      padding: 1rem 2rem;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: white;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      margin-top: 1.5rem;
+    }
+
+    .whatsapp-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.5);
+      color: white;
+      text-decoration: none;
+    }
+
+    .whatsapp-btn i {
+      margin-right: 0.5rem;
+    }
+
+    /* ===== BUTTON STYLING ===== */
+    .btn-warning {
+      background: linear-gradient(135deg, var(--primary) 0%, #e0a800 100%);
+      border: none;
+      border-radius: 50px;
+      padding: 1rem 2.5rem;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--secondary);
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(255, 193, 7, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-warning::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .btn-warning:hover::before {
+      left: 100%;
+    }
+
+    .btn-warning:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(255, 193, 7, 0.5);
+      background: linear-gradient(135deg, #e0a800 0%, var(--primary) 100%);
+      color: var(--secondary);
+    }
+
+    .btn-outline-warning {
+      border: 2px solid var(--primary);
+      border-radius: 50px;
+      padding: 0.9rem 2.2rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: transparent;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-outline-warning::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,193,7,0.2), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .btn-outline-warning:hover::before {
+      left: 100%;
+    }
+
+    .btn-outline-warning:hover {
+      background: var(--primary);
+      color: var(--secondary);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(255, 193, 7, 0.3);
+    }
+
+    /* ===== FOOTER STYLING ===== */
+    footer {
+      background: linear-gradient(135deg, var(--secondary) 0%, #1a1a1a 100%);
+      color: var(--light);
+      border-top: 3px solid var(--primary);
+      padding: 3rem 0 2rem;
+    }
+
+    footer p {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    footer .text-warning {
+      font-weight: 600;
+    }
+
+    /* ===== RESPONSIVE DESIGN ===== */
+    @media (max-width: 768px) {
+      section {
+        padding: 4rem 0;
+      }
+      
+      .navbar-brand {
+        font-size: 1.5rem;
+      }
+      
+      .navbar-brand img {
+        height: 35px;
+      }
+      
+      .hero-content {
+        padding: 1rem 0;
+      }
+      
+      .service-card {
+        margin-bottom: 1.5rem;
+        padding: 1.75rem 1rem;
+      }
+      
+      .about-img {
+        height: 300px;
+        margin-bottom: 2rem;
+      }
+      
+      .location-info {
+        padding: 2rem 1.5rem;
+        margin-top: 2rem;
+      }
+      
+      .map-container {
+        height: 350px;
+      }
+      
+      .info-item {
+        padding: 0.75rem;
+      }
+      
+      .btn-warning,
+      .btn-outline-warning {
+        padding: 0.8rem 2rem;
+        font-size: 1rem;
+        margin: 0.25rem;
+      }
+      
+      .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      }
+    }
+
+    @media (max-width: 576px) {
+      section {
+        padding: 3rem 0;
+      }
+      
+      .section-title {
+        margin-bottom: 2rem;
+      }
+      
+      .hero-section {
+        min-height: 80vh;
+      }
+      
+      .feature-list li {
+        padding: 1rem 1.25rem;
+        margin: 0.75rem 0;
+      }
+      
+      .gallery-item {
+        margin-bottom: 1.5rem;
+      }
+      
+      .gallery-item img {
+        height: 180px;
+      }
+      
+      .video-item video {
+        height: 250px;
+      }
+      
+      .map-container {
+        height: 300px;
+      }
+      
+      footer {
+        padding: 2rem 0 1.5rem;
+      }
+      
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body data-spy="scroll" data-target="#navbar" data-offset="70">
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar" class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm py-2">
+  <div class="container">
+    <a class="navbar-brand" href="#home">
+      <img src="assets/image/logo eko teknik.jpeg" alt="Logo Eko Teknik">
+      Eko Teknik
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">Tentang Kami</a></li>
+        <li class="nav-item"><a class="nav-link" href="#services">Layanan</a></li>
+        <li class="nav-item"><a class="nav-link" href="#videos">Video</a></li>
+        <li class="nav-item"><a class="nav-link" href="#location">Lokasi</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO SECTION WITH VIDEO BACKGROUND ===== -->
+<section id="home" class="hero-section">
+  <video autoplay muted loop id="heroVideo">
+    <!-- Ganti dengan video background Anda -->
+    <source src="assets/video/background.mp4" type="video/mp4">
+    Browser Anda tidak mendukung video background.
+  </video>
+  <div class="video-overlay"></div>
+  <div class="container">
+    <div class="hero-content text-white">
+      <h1 class="hero-title">EKO TEKNIK</h1>
+      <p class="hero-subtitle">Solusi Profesional untuk Kebutuhan Teknik dan Perumahan Anda</p>
+      <p class="hero-description">Kami menyediakan layanan terbaik dalam bidang kost, servis elektronik, manufaktur, dan keamanan CCTV dengan kualitas terjamin dan harga terjangkau.</p>
+      <div class="hero-buttons">
+        <a href="#services" class="btn btn-warning btn-lg me-3">Lihat Layanan</a>
+        <a href="#location" class="btn btn-outline-warning btn-lg">Hubungi Kami</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT SECTION ===== -->
+<section id="about" class="about-section section-hidden">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="section-title">Tentang Kami</h2>
+    </div>
+    <div class="row align-items-center">
+      <div class="col-md-6 text-center mb-4 mb-md-0">
+        <img src="assets/image/logo eko teknik.jpeg" class="img-fluid about-img" alt="Tentang Kami">
+      </div>
+      <div class="col-md-6">
+        <div class="about-content">
+          <p class="lead">
+            Kami adalah usaha rumahan yang berfokus pada kualitas, ketepatan, dan pelayanan profesional.
+            Berawal dari semangat lokal, kini kami melayani pelanggan di berbagai bidang.
+          </p>
+          <ul class="feature-list">
+            <li><i class="fas fa-home"></i> Penyedia kost yang nyaman dan aman</li>
+            <li><i class="fas fa-tools"></i> Servis alat elektronik dengan teknisi berpengalaman</li>
+            <li><i class="fas fa-industry"></i> Pembuatan manufaktur custom</li>
+            <li><i class="fas fa-camera"></i> Pemasangan sistem keamanan CCTV</li>
+          </ul>
+          <div class="mt-4">
+            <a href="#location" class="btn btn-warning">Hubungi Kami</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ENHANCED SERVICES SECTION ===== -->
+<section id="services" class="py-5 section-dark section-hidden">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="section-title">Layanan Kami</h2>
+      <p class="text-light">Klik pada layanan untuk melihat galeri pekerjaan kami</p>
+    </div>
+    
+    <!-- Service Cards -->
+    <div class="row">
+      <div class="col-md-6 col-lg-3 mb-4">
+        <div class="service-card" data-service="kost">
+          <div class="service-icon">
+            <i class="fas fa-home"></i>
+          </div>
+          <h4 class="service-title">Penyedia Kost</h4>
+          <p class="service-description">Kamar kost nyaman dan aman dengan fasilitas modern dan harga bersahabat.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 mb-4">
+        <div class="service-card" data-service="elektronik">
+          <div class="service-icon">
+            <i class="fas fa-tools"></i>
+          </div>
+          <h4 class="service-title">Servis Elektronik</h4>
+          <p class="service-description">Perbaikan alat elektronik rumah tangga dengan teknisi ahli.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 mb-4">
+        <div class="service-card" data-service="manufaktur">
+          <div class="service-icon">
+            <i class="fas fa-industry"></i>
+          </div>
+          <h4 class="service-title">Pembuatan Manufaktur</h4>
+          <p class="service-description">Desain dan produksi manufaktur custom sesuai kebutuhan pelanggan.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 mb-4">
+        <div class="service-card" data-service="cctv">
+          <div class="service-icon">
+            <i class="fas fa-camera"></i>
+          </div>
+          <h4 class="service-title">Pemasangan CCTV</h4>
+          <p class="service-description">Solusi keamanan modern untuk rumah, toko, dan usaha Anda.</p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Service Gallery -->
+    <div class="service-gallery" id="serviceGallery">
+      <h4 class="text-center mb-4 text-warning" id="galleryTitle">Galeri Layanan</h4>
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- Gallery items will be inserted here by JavaScript -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VIDEO SECTION ===== -->
+<section id="videos" class="video-section section-hidden">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="section-title text-light">Video Demonstrasi</h2>
+      <p class="text-light">Lihat video demonstrasi pekerjaan kami</p>
+    </div>
+    
+    <div class="row">
+      <div class="col-md-4">
+        <div class="video-container">
+          <video controls poster="assets/image/logo eko teknik.jpeg">
+            <source src="assets/image/HASIL.mp4" type="video/mp4">
+            Browser Anda tidak mendukung video tag.
+          </video>
+          <div class="video-title">Hasil pengerjaan tangga lipat</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="video-container">
+          <video controls poster="assets/image/logo eko teknik.jpeg">
+            <source src="assets/image/PRODUK.mp4" type="video/mp4">
+            Browser Anda tidak mendukung video tag.
+          </video>
+          <div class="video-title">Hasil Pengerjaan</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="video-container">
+          <video controls poster="assets/image/logo eko teknik.jpeg">
+            <source src="assets/image/auto door.mp4" type="video/mp4">
+            Browser Anda tidak mendukung video tag.
+          </video>
+          <div class="video-title">Pintu Otomatis</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LOCATION SECTION ===== -->
+<section id="location" class="location-section section-hidden">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="section-title">Lokasi Kami</h2>
+      <p class="text-muted lead">Kunjungi kami langsung di lokasi berikut</p>
+    </div>
+    
+    <div class="row">
+      <div class="col-md-8 mb-4 mb-md-0">
+        <div class="map-container">
+          <!-- Google Maps dengan koordinat Sragen, Jawa Tengah -->
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3955.475583598563!2d110.7889652793842!3d-7.522990831357093!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a13f40d057123%3A0x85caf29a2120b768!2sEric%20Kost%20%26%20Photography!5e0!3m2!1sid!2sid!4v1760588445112!5m2!1sid!2sid" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="location-info">
+          <h4>Informasi Kontak</h4>
+          
+          <div class="info-item">
+            <div class="info-icon">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div class="info-content">
+              <h6>Alamat <span class="badge">Lengkap</span></h6>
+              <p>
+                <span class="address-line">Dusun Dukuhrejo, RT. 01/02</span>
+                <span class="address-line">Desa Mranggen, Donohudan, Kec. Ngemplak</span>
+                <span class="address-line">Kabupaten Boyolali, Jawa Tengah 57375</span>
+                <span class="address-line">Indonesia</span>
+              </p>
+            </div>
+          </div>
+          
+          <div class="info-item">
+            <div class="info-icon">
+              <i class="fas fa-phone"></i>
+            </div>
+            <div class="info-content">
+              <h6>Telepon/WhatsApp</h6>
+              <p>+62 813-1081-1004</p>
+            </div>
+          </div>
+          
+          <div class="info-item">
+            <div class="info-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div class="info-content">
+              <h6>Email</h6>
+              <p>ericphoto.solo@gmail.com</p>
+            </div>
+          </div>
+          
+          <div class="info-item">
+            <div class="info-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div class="info-content">
+              <h6>Jam Operasional</h6>
+              <p>
+                <span class="address-line">Senin - Minggu: 08.00 - 17.00 WIB</span>
+                <span class="address-line">Menerima konsultasi via WhatsApp 24 jam</span>
+              </p>
+            </div>
+          </div>
+          
+          <a href="https://wa.me/6281310811004?text=Halo%20Eko%20Teknik,%20saya%20ingin%20konsultasi%20tentang%20layanan%20Anda" 
+             class="whatsapp-btn" 
+             target="_blank">
+            <i class="fab fa-whatsapp"></i>Hubungi via WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Additional Info -->
+    <div class="row mt-5">
+      <div class="col-12">
+        <div class="alert alert-info text-center">
+          <h5><i class="fas fa-info-circle me-2"></i>Informasi Tambahan</h5>
+          <p class="mb-0">
+            Kami melayani area Solo Raya dan sekitarnya. Untuk konsultasi dan penawaran harga, 
+            silakan hubungi kami via WhatsApp untuk respon yang lebih cepat.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="py-4">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-6 text-center text-md-start">
+        <p class="mb-0">© 2025 <span class="text-warning fw-bold">Eko Teknik</span> | Semua Hak Dilindungi</p>
+      </div>
+      <div class="col-md-6 text-center text-md-end">
+        <p class="mb-0">Dibuat oleh <span class="text-warning">Fhedrico Opta Susilo</span></p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Bootstrap 5 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // ===== ENHANCED JAVASCRIPT FUNCTIONALITIES =====
+
+  // 1. SMOOTH SCROLLING WITH ACTIVE NAV STATE
+  document.addEventListener('DOMContentLoaded', function() {
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 50) {
+        document.querySelector('.navbar').classList.add('scrolled');
+      } else {
+        document.querySelector('.navbar').classList.remove('scrolled');
+      }
+      
+      // Update active nav link
+      updateActiveNavLink();
+      
+      // Scroll animation for sections
+      animateSectionsOnScroll();
+    });
+
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('.navbar-nav a').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        const targetSection = document.querySelector(targetId);
+        
+        if (targetSection) {
+          window.scrollTo({
+            top: targetSection.offsetTop - 70,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // 2. SERVICE CARDS INTERACTIVITY
+    const serviceCards = document.querySelectorAll('.service-card');
+    const serviceGallery = document.getElementById('serviceGallery');
+    const galleryGrid = document.getElementById('galleryGrid');
+    const galleryTitle = document.getElementById('galleryTitle');
+    
+    // Service gallery data
+    const serviceData = {
+      kost: {
+        title: "Penyedia Kost",
+        items: [
+          { img: "assets/image/kost1.jpg", title: "Kamar Kost Standar", desc: "Kamar nyaman dengan fasilitas lengkap" },
+          { img: "assets/image/kost2.jpg", title: "Kamar Kost Premium", desc: "Kamar dengan fasilitas tambahan" },
+          { img: "assets/image/kost3.jpg", title: "Area Bersama", desc: "Ruang tamu dan dapur bersama" },
+          { img: "assets/image/kost4.jpg", title: "Kamar Mandi", desc: "Kamar mandi bersih dan terawat" }
+        ]
+      },
+      elektronik: {
+        title: "Servis Elektronik",
+        items: [
+          { img: "assets/image/elektronik1.jpg", title: "Perbaikan TV", desc: "Servis dan perbaikan televisi" },
+          { img: "assets/image/elektronik2.jpg", title: "Perbaikan Kulkas", desc: "Servis kulkas dan freezer" },
+          { img: "assets/image/elektronik3.jpg", title: "Perbaikan AC", desc: "Servis dan pemasangan AC" },
+          { img: "assets/image/elektronik4.jpg", title: "Perbaikan Mesin Cuci", desc: "Servis mesin cuci berbagai merk" }
+        ]
+      },
+      manufaktur: {
+        title: "Pembuatan Manufaktur",
+        items: [
+          { img: "assets/image/manufaktur1.jpg", title: "Tangga Lipat", desc: "Pembuatan tangga lipat custom" },
+          { img: "assets/image/manufaktur2.jpg", title: "Peralatan Rumah", desc: "Peralatan rumah tangga custom" },
+          { img: "assets/image/manufaktur3.jpg", title: "Rak dan Lemari", desc: "Rak dan lemari sesuai pesanan" },
+          { img: "assets/image/manufaktur4.jpg", title: "Produk Metal", desc: "Berbagai produk dari bahan metal" }
+        ]
+      },
+      cctv: {
+        title: "Pemasangan CCTV",
+        items: [
+          { img: "assets/image/cctv1.jpg", title: "CCTV Rumah", desc: "Pemasangan CCTV untuk rumah" },
+          { img: "assets/image/cctv2.jpg", title: "CCTV Toko", desc: "Sistem keamanan untuk toko" },
+          { img: "assets/image/cctv3.jpg", title: "CCTV Perkantoran", desc: "Sistem keamanan perkantoran" },
+          { img: "assets/image/cctv4.jpg", title: "CCTV Industri", desc: "Sistem monitoring industri" }
+        ]
+      }
+    };
+
+    // Service card click event
+    serviceCards.forEach(card => {
+      card.addEventListener('click', function() {
+        const serviceType = this.getAttribute('data-service');
+        
+        // Remove active class from all cards
+        serviceCards.forEach(c => c.classList.remove('active'));
+        
+        // Add active class to clicked card
+        this.classList.add('active');
+        
+        // Show gallery for selected service
+        showServiceGallery(serviceType);
+      });
+    });
+
+    // Function to show service gallery
+    function showServiceGallery(serviceType) {
+      const service = serviceData[serviceType];
+      
+      if (service) {
+        galleryTitle.textContent = `Galeri ${service.title}`;
+        
+        // Clear existing gallery items
+        galleryGrid.innerHTML = '';
+        
+        // Add new gallery items
+        service.items.forEach(item => {
+          const galleryItem = document.createElement('div');
+          galleryItem.className = 'gallery-item';
+          galleryItem.innerHTML = `
+            <img src="${item.img}" alt="${item.title}">
+            <div class="gallery-overlay">
+              <h5>${item.title}</h5>
+              <p class="mb-0">${item.desc}</p>
+            </div>
+          `;
+          galleryGrid.appendChild(galleryItem);
+        });
+        
+        // Show the gallery
+        serviceGallery.classList.add('active');
+        
+        // Scroll to gallery
+        serviceGallery.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    // 3. SCROLL ANIMATIONS
+    function animateSectionsOnScroll() {
+      const sections = document.querySelectorAll('.section-hidden');
+      
+      sections.forEach(section => {
+        const sectionTop = section.getBoundingClientRect().top;
+        const windowHeight = window.innerHeight;
+        
+        if (sectionTop < windowHeight * 0.85) {
+          section.classList.add('section-visible');
+        }
+      });
+    }
+
+    // 4. ACTIVE NAV LINK UPDATE
+    function updateActiveNavLink() {
+      const sections = document.querySelectorAll('section');
+      const navLinks = document.querySelectorAll('.nav-link');
+      
+      let currentSection = '';
+      
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        const sectionHeight = section.clientHeight;
+        if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+          currentSection = section.getAttribute('id');
+        }
+      });
+      
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${currentSection}`) {
+          link.classList.add('active');
+        }
+      });
+    }
+
+    // Initialize animations on load
+    animateSectionsOnScroll();
+  });
+
+  // 5. VIDEO BACKGROUND FALLBACK
+  window.addEventListener('load', function() {
+    const heroVideo = document.getElementById('heroVideo');
+    
+    // Fallback jika video tidak bisa dimuat
+    setTimeout(() => {
+      if (heroVideo.readyState < 3) {
+        // Video tidak terload, gunakan background image
+        document.querySelector('.video-overlay').style.background = 
+          'linear-gradient(135deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.7) 100%), url("assets/image/ww.jpeg") center/cover no-repeat fixed';
+      }
+    }, 3000);
+  });
+</script>
+
+</body>
+</html>
